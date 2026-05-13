@@ -25,7 +25,7 @@
   --surface-hi:  rgba(255, 255, 255, 0.08);
   --border:      rgba(0, 245, 255, 0.18);
   --text:        #e0eeff;
-  --text-muted:  rgba(224, 238, 255, 0.55);
+  --text-muted: #fff;
   --font-display: 'Orbitron', sans-serif;
   --font-body:    'Rajdhani', sans-serif;
   --font-mono:    'Share Tech Mono', monospace;
@@ -304,20 +304,15 @@ ul  { list-style: none; }
 .accent-red  { color: var(--red);  text-shadow: 0 0 20px var(--red); }
 
 .slide-body {
-  font-size: clamp(1rem, 1.5vw, 1.2rem);
-  font-weight: 300;
-  line-height: 1.7;
-  color: var(--text-muted);
-  max-width: 520px;
-  /* entrance */
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.6s 0.3s var(--ease-out-expo),
-              transform 0.6s 0.3s var(--ease-out-expo);
-                  font-size: 1.7rem;
-color: #fff;
-    font-weight: 1000;
-
+     font-size: clamp(1rem, 1.5vw, 1.2rem);
+    font-weight: 800;
+    line-height: 1.7;
+    color: var(--text-muted);
+    max-width: 520px;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s 0.3s var(--ease-out-expo), transform 0.6s 0.3s var(--ease-out-expo);
+    font-size: 1.9rem;
 }
 .slide.active .slide-body { opacity: 1; transform: none; }
 .slide-body--wide { max-width: 700px; }
@@ -379,16 +374,18 @@ color: #fff;
 }
 
 .hero-sub {
-  font-family: var(--font-body);
-      font-size: 2rem;
-  font-weight: 800;
-  color:#fff;
-  letter-spacing: 0.08em;
-  margin-bottom: 56px;
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.6s 0.6s var(--ease-out-expo),
-              transform 0.6s 0.6s var(--ease-out-expo);
+
+    font-family: var(--font-body);
+    font-size: clamp(1rem, 1.8vw, 1.4rem);
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.08em;
+    margin-bottom: 56px;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s 0.6s var(--ease-out-expo), transform 0.6s 0.6s var(--ease-out-expo);
+    font-size: 1.9rem;
+
 }
 .slide.active .hero-sub { opacity: 1; transform: none; }
 
@@ -497,18 +494,18 @@ color: #fff;
   margin-bottom: 12px;
 }
 .glass-card h3 {
-  font-family: var(--font-display);
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: var(--cyan);
-  margin-bottom: 8px;
+ font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--cyan);
+    margin-bottom: 8px;
 }
 .glass-card p {
-     font-size: 1.5rem;
+    font-size: 1.7rem;
     font-weight: 800;
     line-height: 1.6;
-    color: #fff;
+    color: var(--text-muted);
 }
 
 /* ── 16. GLOW FRAME (image with border) ──────────────────── */
@@ -540,12 +537,12 @@ color: #fff;
   margin-top: 8px;
 }
 .tech-list li {
-     display: flex;
+    display: flex;
     align-items: center;
     gap: 12px;
-    font-size: 1.5rem;
+    font-size: 1.7rem;
     font-weight: 800;
-    color: #fff;
+    color: var(--text-muted);
     padding: 10px 16px;
     border-radius: 6px;
     border: 1px solid transparent;
@@ -601,11 +598,12 @@ color: #fff;
   text-shadow: 0 0 16px var(--cyan);
 }
 .stat-label {
-    font-size: 0.8rem;
+    font-size: 1rem;
     font-weight: 800;
-    color: #fff;
+    color: var(--text-muted);
     line-height: 1.4;
 }
+
 
 /* ── 19. LANG BADGES ─────────────────────────────────────── */
 .lang-badges {
@@ -698,11 +696,11 @@ pre {
   filter: drop-shadow(0 0 12px var(--red));
 }
 .impact-item span:last-child {
-    font-family: var(--font-mono);
-    font-size: 1rem;
-    letter-spacing: 0.2em;
-    color: #fff;
-    text-transform: uppercase;
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  text-transform: uppercase;
 }
 
 /* ── 22. TIMELINE ────────────────────────────────────────── */
@@ -741,9 +739,9 @@ pre {
   min-width: 60px;
 }
 .tl-desc {
-      font-size: 1.5rem;
-    font-weight: 800;
-    color: #fff;
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--text-muted);
 }
 
 /* ── 23. TAKEAWAY LIST ───────────────────────────────────── */
@@ -783,11 +781,11 @@ pre {
   min-width: 44px;
 }
 .takeaway p {
-font-size: 1.4rem;
-    font-weight: 800;
-    color: #fff;
-    line-height: 1.6;
-    text-align: left;
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.6;
+  text-align: left;
 }
 
 /* ── 24. QR / Q&A PLACEHOLDER ────────────────────────────── */
@@ -852,6 +850,84 @@ font-size: 1.4rem;
   0%, 100% { transform: translate(0, 0); }
   33% { transform: translate(30px, -20px); }
   66% { transform: translate(-20px, 30px); }
+}
+
+/* ── 27b. JOBS GRID (Slide 13) ───────────────────────────── */
+.jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+  width: 100%;
+}
+
+.job-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 16px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s var(--ease-out-expo),
+              transform 0.6s var(--ease-out-expo),
+              background 0.25s, box-shadow 0.25s;
+}
+.job-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  opacity: 0.6;
+}
+.job-card:hover {
+  background: var(--surface-hi);
+  box-shadow: 0 0 28px var(--cyan-dim), inset 0 1px 0 var(--border);
+  transform: translateY(-4px) !important;
+}
+.slide.active .job-card:nth-child(1) { opacity:1; transform:none; transition-delay:0.15s; }
+.slide.active .job-card:nth-child(2) { opacity:1; transform:none; transition-delay:0.26s; }
+.slide.active .job-card:nth-child(3) { opacity:1; transform:none; transition-delay:0.37s; }
+.slide.active .job-card:nth-child(4) { opacity:1; transform:none; transition-delay:0.48s; }
+.slide.active .job-card:nth-child(5) { opacity:1; transform:none; transition-delay:0.59s; }
+
+.job-num {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--cyan);
+  text-shadow: 0 0 16px var(--cyan);
+  line-height: 1;
+}
+.job-title {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--cyan);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.job-desc {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1024px) {
+  .jobs-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 640px) {
+  .jobs-grid { grid-template-columns: 1fr 1fr; }
 }
 
 /* ── 27. RESPONSIVENESS ──────────────────────────────────── */
@@ -1275,21 +1351,52 @@ font-size: 1.4rem;
     </section>
 
     <!-- ───────────────────────────────────────────── -->
-    <!-- SLIDE 13 · Future of Oil & Technology         -->
+    <!-- SLIDE 13 · Main Jobs in Petroleum Geology     -->
     <!-- ───────────────────────────────────────────── -->
-    <section class="slide slide--future" data-slide="13">
+    <section class="slide slide--jobs" data-slide="13">
       <div class="slide__bg">
-        <img src="https://images.unsplash.com/photo-1581092335397-9583eb92d232?w=1920&q=80" alt="" />
+        <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1920&q=80" alt="" />
         <div class="slide__bg-overlay slide__bg-overlay--dark"></div>
       </div>
-      <div class="slide__content slide__content--center">
-        <div class="slide-tag">13 · FUTURE</div>
-        <h2 class="slide-title">The <span class="accent">Future</span> of Energy Tech</h2>
-        <div class="timeline">
-          <div class="tl-item"><span class="tl-year">2025</span><span class="tl-desc">AI-driven autonomous wells become standard</span></div>
-          <div class="tl-item"><span class="tl-year">2027</span><span class="tl-desc">Quantum-resistant encryption deployed in OT</span></div>
-          <div class="tl-item"><span class="tl-year">2030</span><span class="tl-desc">Digital twins replace physical inspections</span></div>
-          <div class="tl-item"><span class="tl-year">2035</span><span class="tl-desc">Fully automated carbon-neutral refineries</span></div>
+      <div class="slide__content">
+        <div class="slide-tag">13 · CAREERS</div>
+        <h2 class="slide-title">Main Jobs in <span class="accent">Petroleum Geology</span></h2>
+        <div class="jobs-grid">
+          <div class="job-card">
+            <div class="job-num">01</div>
+            <div class="job-body">
+              <h3 class="job-title">Geophysicist</h3>
+              <p class="job-desc">A specialist who uses physical methods — seismic waves and magnetic fields — to explore and analyze Earth's subsurface structures and locate potential energy reserves.</p>
+            </div>
+          </div>
+          <div class="job-card">
+            <div class="job-num">02</div>
+            <div class="job-body">
+              <h3 class="job-title">Production Geologist</h3>
+              <p class="job-desc">A professional focused on maximizing oil and gas recovery from existing fields by creating detailed reservoir models and monitoring production data in real-time.</p>
+            </div>
+          </div>
+          <div class="job-card">
+            <div class="job-num">03</div>
+            <div class="job-body">
+              <h3 class="job-title">Mud Logger</h3>
+              <p class="job-desc">A specialist who monitors drilling activities and analyzes rock cuttings and gas levels in real-time to create a detailed record (log) of the well's geological formation.</p>
+            </div>
+          </div>
+          <div class="job-card">
+            <div class="job-num">04</div>
+            <div class="job-body">
+              <h3 class="job-title">Mud Engineer</h3>
+              <p class="job-desc">A professional who manages the chemical and physical properties of drilling fluids to ensure wellbore stability, control pressure, and optimize the overall drilling process.</p>
+            </div>
+          </div>
+          <div class="job-card">
+            <div class="job-num">05</div>
+            <div class="job-body">
+              <h3 class="job-title">Operations Geologist</h3>
+              <p class="job-desc">A key coordinator linking office-based planning with field operations, ensuring wells are drilled safely and accurately according to geological targets while managing risks in real-time.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1330,7 +1437,7 @@ font-size: 1.4rem;
           <span class="hero-line">Thank</span>
           <span class="hero-line hero-line--accent">You</span>
         </h1>
-        
+        <p class="hero-sub">Questions &amp; Discussion Welcome</p>
         <div class="qr-placeholder">
           <div class="qr-inner">
             <span class="mono-tag">Q &amp; A</span>
