@@ -314,6 +314,10 @@ ul  { list-style: none; }
   transform: translateY(14px);
   transition: opacity 0.6s 0.3s var(--ease-out-expo),
               transform 0.6s 0.3s var(--ease-out-expo);
+                  font-size: 1.7rem;
+color: #fff;
+    font-weight: 1000;
+
 }
 .slide.active .slide-body { opacity: 1; transform: none; }
 .slide-body--wide { max-width: 700px; }
@@ -376,9 +380,9 @@ ul  { list-style: none; }
 
 .hero-sub {
   font-family: var(--font-body);
-  font-size: clamp(1rem, 1.8vw, 1.4rem);
-  font-weight: 300;
-  color: var(--text-muted);
+      font-size: 2rem;
+  font-weight: 800;
+  color:#fff;
   letter-spacing: 0.08em;
   margin-bottom: 56px;
   opacity: 0;
@@ -501,10 +505,10 @@ ul  { list-style: none; }
   margin-bottom: 8px;
 }
 .glass-card p {
-  font-size: 0.88rem;
-  font-weight: 300;
-  line-height: 1.6;
-  color: var(--text-muted);
+     font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.6;
+    color: #fff;
 }
 
 /* ── 16. GLOW FRAME (image with border) ──────────────────── */
@@ -536,22 +540,20 @@ ul  { list-style: none; }
   margin-top: 8px;
 }
 .tech-list li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 1.05rem;
-  font-weight: 400;
-  color: var(--text-muted);
-  padding: 10px 16px;
-  border-radius: 6px;
-  border: 1px solid transparent;
-  background: var(--surface);
-  backdrop-filter: blur(8px);
-  opacity: 0;
-  transform: translateX(-16px);
-  transition: opacity 0.5s var(--ease-out-expo),
-              transform 0.5s var(--ease-out-expo),
-              border-color 0.25s, background 0.25s;
+     display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: var(--surface);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transform: translateX(-16px);
+    transition: opacity 0.5s var(--ease-out-expo), transform 0.5s var(--ease-out-expo), border-color 0.25s, background 0.25s;
 }
 .tech-list li:hover { border-color: var(--border); background: var(--surface-hi); color: var(--text); }
 .slide.active .tech-list li:nth-child(1) { opacity:1; transform:none; transition-delay:0.25s; }
@@ -599,10 +601,10 @@ ul  { list-style: none; }
   text-shadow: 0 0 16px var(--cyan);
 }
 .stat-label {
-  font-size: 0.8rem;
-  font-weight: 300;
-  color: var(--text-muted);
-  line-height: 1.4;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.4;
 }
 
 /* ── 19. LANG BADGES ─────────────────────────────────────── */
@@ -696,11 +698,11 @@ pre {
   filter: drop-shadow(0 0 12px var(--red));
 }
 .impact-item span:last-child {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  color: var(--text-muted);
-  text-transform: uppercase;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    color: #fff;
+    text-transform: uppercase;
 }
 
 /* ── 22. TIMELINE ────────────────────────────────────────── */
@@ -739,9 +741,9 @@ pre {
   min-width: 60px;
 }
 .tl-desc {
-  font-size: 0.95rem;
-  font-weight: 300;
-  color: var(--text-muted);
+      font-size: 1.5rem;
+    font-weight: 800;
+    color: #fff;
 }
 
 /* ── 23. TAKEAWAY LIST ───────────────────────────────────── */
@@ -781,11 +783,11 @@ pre {
   min-width: 44px;
 }
 .takeaway p {
-  font-size: 1rem;
-  font-weight: 300;
-  color: var(--text-muted);
-  line-height: 1.6;
-  text-align: left;
+font-size: 1.4rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.6;
+    text-align: left;
 }
 
 /* ── 24. QR / Q&A PLACEHOLDER ────────────────────────────── */
@@ -1328,7 +1330,7 @@ pre {
           <span class="hero-line">Thank</span>
           <span class="hero-line hero-line--accent">You</span>
         </h1>
-        <p class="hero-sub">Questions &amp; Discussion Welcome</p>
+        
         <div class="qr-placeholder">
           <div class="qr-inner">
             <span class="mono-tag">Q &amp; A</span>
