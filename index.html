@@ -781,11 +781,11 @@ pre {
   min-width: 44px;
 }
 .takeaway p {
-  font-size: 1rem;
-  font-weight: 300;
-  color: var(--text-muted);
-  line-height: 1.6;
-  text-align: left;
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    line-height: 1.6;
+    text-align: left;
 }
 
 /* ── 24. QR / Q&A PLACEHOLDER ────────────────────────────── */
@@ -804,6 +804,7 @@ pre {
   transition: opacity 0.6s 0.7s var(--ease-out-expo),
               transform 0.6s 0.7s var(--ease-out-expo);
   animation: qrPulse 3s infinite 1.3s;
+  display: none;
 }
 .slide.active .qr-placeholder { opacity:1; transform:scale(1); }
 @keyframes qrPulse {
@@ -854,6 +855,138 @@ pre {
 
 /* ── 27b. JOBS GRID (Slide 13) ───────────────────────────── */
 .jobs-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 28px;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.job-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(0,245,255,0.15);
+  border-radius: 18px;
+
+  padding: 28px;
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  position: relative;
+  overflow: hidden;
+
+  opacity: 0;
+  transform: translateY(30px);
+
+  transition:
+    opacity 0.6s var(--ease-out-expo),
+    transform 0.6s var(--ease-out-expo),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+/* glow top line */
+.job-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--cyan),
+    transparent
+  );
+
+  opacity: 0.8;
+}
+
+/* hover effect */
+.job-card:hover {
+  transform: translateY(-4px) !important;
+
+  background: rgba(255,255,255,0.06);
+
+  border-color: rgba(0,245,255,0.35);
+
+  box-shadow:
+    0 0 25px rgba(0,245,255,0.12),
+    0 0 60px rgba(0,245,255,0.08);
+}
+
+/* animation */
+.slide.active .job-card:nth-child(1) {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.15s;
+}
+
+.slide.active .job-card:nth-child(2) {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.28s;
+}
+
+.slide.active .job-card:nth-child(3) {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.41s;
+}
+
+.slide.active .job-card:nth-child(4) {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.54s;
+}
+
+.slide.active .job-card:nth-child(5) {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.67s;
+}
+
+.job-num {
+  min-width: 90px;
+  height: 90px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(0,245,255,0.15),
+      rgba(0,119,255,0.08)
+    );
+
+  border: 1px solid rgba(0,245,255,0.2);
+
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 900;
+
+  color: var(--cyan);
+
+  text-shadow:
+    0 0 12px var(--cyan),
+    0 0 30px var(--cyan-mid);
+
+  flex-shrink: 0;
+}
+
+.jobs-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 14px;
@@ -898,29 +1031,162 @@ pre {
 .slide.active .job-card:nth-child(4) { opacity:1; transform:none; transition-delay:0.48s; }
 .slide.active .job-card:nth-child(5) { opacity:1; transform:none; transition-delay:0.59s; }
 
+.slide--jobs .slide__content {
+  display: flex;
+  flex-direction: column;
+  max-height: 100vh;
+  padding-top: 60px;
+  padding-bottom: 40px;
+  overflow: hidden;
+}
+ 
+/* Vertical stack */
+.jobs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 18px;
+  width: 100%;
+  max-width: 960px;
+}
+ 
+/* ── Individual card ── */
+.job-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 28px;
+  padding: 22px 32px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(0,245,255,0.18);
+  border-left: 4px solid var(--cyan);
+  border-radius: 14px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+ 
+  /* entrance (triggered by .slide.active) */
+  opacity: 0;
+  transform: translateX(-28px);
+  transition:
+    opacity    0.55s var(--ease-out-expo),
+    transform  0.55s var(--ease-out-expo),
+    background 0.3s,
+    box-shadow 0.3s,
+    border-color 0.3s;
+}
+ 
+/* Animated top-edge shimmer */
+.job-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(0,245,255,0.06) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.job-card:hover::after { opacity: 1; }
+ 
+.job-card:hover {
+  background: rgba(0,245,255,0.07);
+  border-color: rgba(0,245,255,0.55);
+  box-shadow:
+    0 0 0 1px rgba(0,245,255,0.12),
+    0 8px 40px rgba(0,245,255,0.14),
+    inset 0 0 20px rgba(0,245,255,0.04);
+  transform: translateX(6px);
+}
+ 
+/* Staggered entrance when slide activates */
+.slide.active .job-card:nth-child(1) { opacity:1; transform:none; transition-delay:0.15s; }
+.slide.active .job-card:nth-child(2) { opacity:1; transform:none; transition-delay:0.28s; }
+.slide.active .job-card:nth-child(3) { opacity:1; transform:none; transition-delay:0.41s; }
+ 
+/* ── Number badge ── */
 .job-num {
   font-family: var(--font-display);
-  font-size: 1.6rem;
+  font-size: 2rem;
   font-weight: 900;
   color: var(--cyan);
-  text-shadow: 0 0 16px var(--cyan);
+  text-shadow: 0 0 20px var(--cyan), 0 0 40px rgba(0,245,255,0.4);
+  min-width: 56px;
+  text-align: center;
   line-height: 1;
+  flex-shrink: 0;
+  position: relative;
 }
+/* Glowing ring behind the number */
+.job-num::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,245,255,0.2);
+  box-shadow: 0 0 12px rgba(0,245,255,0.15);
+}
+ 
+/* ── Divider line ── */
+.job-divider {
+  width: 1px;
+  align-self: stretch;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0,245,255,0.35) 30%,
+    rgba(0,245,255,0.35) 70%,
+    transparent 100%
+  );
+  flex-shrink: 0;
+}
+ 
+/* ── Text body ── */
+.job-body {
+  flex: 1;
+  min-width: 0;
+}
+ 
 .job-title {
   font-family: var(--font-display);
-  font-size: 0.78rem;
+  font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: var(--cyan);
-  margin-bottom: 8px;
-  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(0,245,255,0.3);
+  margin-bottom: 6px;
+  line-height: 1.2;
 }
+ 
 .job-desc {
-  font-family: var(--font-body);
-  font-size: 0.88rem;
-  font-weight: 300;
-  line-height: 1.6;
-  color: var(--text-muted);
+      font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 900;
+    line-height: 1.65;
+    color: #fff;
+}
+/* responsive */
+@media (max-width: 768px) {
+  .job-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .job-num {
+    width: 70px;
+    height: 70px;
+    font-size: 1.5rem;
+  }
+
+  .job-desc {
+    max-width: 100%;
+  }
 }
 
 @media (max-width: 1024px) {
@@ -945,6 +1211,17 @@ pre {
   .impact-row { gap: 20px; }
   .nav-btn { display: none; }
   .hero-title { font-size: clamp(2rem, 8vw, 3.5rem); }
+}
+
+.advice{
+  color: var(--cyan);
+  font-size: 3.9rem;
+  font-weight: 700;
+}
+
+.advice-sub{
+     font-size: 2.9rem;
+  font-weight: 800;
 }
   </style>
 </head>
@@ -1353,6 +1630,9 @@ pre {
     <!-- ───────────────────────────────────────────── -->
     <!-- SLIDE 13 · Main Jobs in Petroleum Geology     -->
     <!-- ───────────────────────────────────────────── -->
+    <!-- ───────────────────────────────────────────── -->
+    <!-- SLIDE 13 · Main Jobs in Petroleum Geology     -->
+    <!-- ───────────────────────────────────────────── -->
     <section class="slide slide--jobs" data-slide="13">
       <div class="slide__bg">
         <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1920&q=80" alt="" />
@@ -1361,43 +1641,42 @@ pre {
       <div class="slide__content">
         <div class="slide-tag">13 · CAREERS</div>
         <h2 class="slide-title">Main Jobs in <span class="accent">Petroleum Geology</span></h2>
-        <div class="jobs-grid">
+ 
+        <div class="jobs-list" id="jobsList">
+ 
+          <!-- Card 1 -->
           <div class="job-card">
             <div class="job-num">01</div>
+            <div class="job-divider"></div>
             <div class="job-body">
               <h3 class="job-title">Geophysicist</h3>
               <p class="job-desc">A specialist who uses physical methods — seismic waves and magnetic fields — to explore and analyze Earth's subsurface structures and locate potential energy reserves.</p>
             </div>
           </div>
+ 
+          <!-- Card 2 -->
           <div class="job-card">
             <div class="job-num">02</div>
+            <div class="job-divider"></div>
             <div class="job-body">
               <h3 class="job-title">Production Geologist</h3>
               <p class="job-desc">A professional focused on maximizing oil and gas recovery from existing fields by creating detailed reservoir models and monitoring production data in real-time.</p>
             </div>
           </div>
+ 
+          <!-- Card 3 — Mud Logger + Mud Engineer combined -->
           <div class="job-card">
             <div class="job-num">03</div>
+            <div class="job-divider"></div>
             <div class="job-body">
-              <h3 class="job-title">Mud Logger</h3>
-              <p class="job-desc">A specialist who monitors drilling activities and analyzes rock cuttings and gas levels in real-time to create a detailed record (log) of the well's geological formation.</p>
+              <h3 class="job-title">Mud Logger &amp; Mud Engineer</h3>
+              <p class="job-desc"><strong style="color:var(--cyan)">Mud Logger:</strong> Monitors drilling activities and analyzes rock cuttings and gas levels in real-time to create a detailed record of the well's geological formation.</p>
+              <p class="job-desc" style="margin-top:10px"><strong style="color:var(--cyan)">Mud Engineer:</strong> Manages the chemical and physical properties of drilling fluids to ensure wellbore stability, control pressure, and optimize the drilling process.</p>
             </div>
           </div>
-          <div class="job-card">
-            <div class="job-num">04</div>
-            <div class="job-body">
-              <h3 class="job-title">Mud Engineer</h3>
-              <p class="job-desc">A professional who manages the chemical and physical properties of drilling fluids to ensure wellbore stability, control pressure, and optimize the overall drilling process.</p>
-            </div>
-          </div>
-          <div class="job-card">
-            <div class="job-num">05</div>
-            <div class="job-body">
-              <h3 class="job-title">Operations Geologist</h3>
-              <p class="job-desc">A key coordinator linking office-based planning with field operations, ensuring wells are drilled safely and accurately according to geological targets while managing risks in real-time.</p>
-            </div>
-          </div>
-        </div>
+ 
+        </div><!-- /jobs-list -->
+ 
       </div>
     </section>
 
@@ -1437,7 +1716,7 @@ pre {
           <span class="hero-line">Thank</span>
           <span class="hero-line hero-line--accent">You</span>
         </h1>
-        <p class="hero-sub">Questions &amp; Discussion Welcome</p>
+        <p class="advice-sub"><span class="advice">Advice:</span> <span class="advice">"</span>Be yourself and humble, Focus on your paths<span class="advice">"</span></p>
         <div class="qr-placeholder">
           <div class="qr-inner">
             <span class="mono-tag">Q &amp; A</span>
